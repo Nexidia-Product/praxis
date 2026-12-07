@@ -13,7 +13,7 @@
  *
  * Deliberately NOT applied to: health-score recalculation (intrinsic to
  * the project, must operate over the true full state regardless of
- * viewer) and the key-capability "max 2 per quarter" check (a global
+ * viewer) and the key-capability per-quarter cap check (a global
  * business rule, not a per-viewer list).
  */
 

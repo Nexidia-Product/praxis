@@ -112,7 +112,7 @@ export default async function KeyCapabilitiesPage() {
       <PolarisPageHeader
         eyebrow="Insights"
         title="Key capabilities"
-        subtitle="The strategic projects we're committing to, grouped by the quarter they're slotted for — at most two per quarter."
+        subtitle="The strategic projects we're committing to, grouped by the quarter they're slotted for — at most two per quarter through 2026, three per quarter from 2027."
       />
       <KeyCapabilitiesView
         cards={cards}

@@ -230,7 +230,7 @@ export const PERMISSION_CATALOG: ReadonlyArray<PermissionDefinition> = [
     key: "key_capabilities.manage",
     label: "Manage key capabilities",
     description:
-      "Designate projects as key capabilities and assign them to quarters (max two per quarter) on the Key Capabilities dashboard. Viewing the dashboard only needs project access.",
+      "Designate projects as key capabilities and assign them to quarters (max two per quarter through 2026, three from 2027) on the Key Capabilities dashboard. Viewing the dashboard only needs project access.",
     category: "Insights",
   },
   {

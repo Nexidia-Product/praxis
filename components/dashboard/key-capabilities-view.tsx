@@ -6,7 +6,7 @@
  * Mirrors the Resources "Performance" tab's shape — a per-item detail
  * card with an identity/health header and a compact stats strip — but
  * the item is a PROJECT, and the cards are grouped into the quarter each
- * key capability is committed to (max two per quarter). Admins
+ * key capability is committed to (max two per quarter through 2026, three from 2027). Admins
  * (`canManage`) get controls to designate projects, slot them into a
  * quarter, and remove the designation; everyone else sees a read-only
  * board.
@@ -27,6 +27,7 @@ import {
 } from "@/lib/projects/display";
 import {
   formatQuarter,
+  keyCapabilityCapacity,
   latestStatusSummary,
   type ProjectTaskStats,
 } from "@/lib/key-capabilities";
@@ -34,9 +35,6 @@ import type { NiceProduct, Project } from "@/lib/db";
 import { matchesProductFilter } from "@/lib/products/logic";
 import { OutcomesList } from "@/components/projects/outcomes-list";
 import { ProductFilter } from "@/components/shared/product-filter";
-
-/** Display-only mirror of the service-enforced cap. */
-const MAX_PER_QUARTER = 2;
 
 export interface KeyCapabilityCard {
   project: Project;
@@ -138,7 +136,7 @@ export function KeyCapabilitiesView({
         </span>
         <span>
           <span className="font-semibold text-gray-900">
-            {currentQuarterCount}/{MAX_PER_QUARTER}
+            {currentQuarterCount}/{keyCapabilityCapacity(currentQuarter)}
           </span>{" "}
           <span className="text-gray-500">
             slotted for {formatQuarter(currentQuarter)} (current)
@@ -206,7 +204,8 @@ export function KeyCapabilitiesView({
       {quarters.map((q) => {
         const items = byQuarter.get(q) ?? [];
         const isCurrent = q === currentQuarter;
-        const full = items.length >= MAX_PER_QUARTER;
+        const capacity = keyCapabilityCapacity(q);
+        const full = items.length >= capacity;
         return (
           <section
             key={q}
@@ -224,7 +223,7 @@ export function KeyCapabilitiesView({
               <span
                 className={`text-xs ${full ? "text-gray-500" : "text-emerald-700"}`}
               >
-                {items.length}/{MAX_PER_QUARTER}
+                {items.length}/{capacity}
                 {full ? " — full" : " — open slot"}
               </span>
             </header>
