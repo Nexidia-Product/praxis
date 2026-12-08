@@ -7,7 +7,7 @@
   Kept in the repo at docs/admin-guide/index.html and republished to the same artifact URL.
   When the app changes: edit the matching section, add a row to the Change log, bump "updated" in #build-info.
 -->
-<script id="build-info" type="application/json">{"updated":"2026-10-27","guide":"3.0","base":"Praxis main after PR #77"}</script>
+<script id="build-info" type="application/json">{"updated":"2026-12-08","guide":"3.2","base":"Praxis main after PR #77"}</script>
 <style>
 /* Layout concept: sticky section index on the left, single reading column on the right.
    Reference-style page: task accordions, matrices, callouts, release-style change log. */
@@ -414,6 +414,12 @@ html{scroll-behavior:smooth}
         <li>In the sidebar, click "My tasks". It shows tasks you are responsible for or assigned to.</li>
         <li>Switch between "List" (a filterable, groupable table) and "Checklist" (a personal, reorderable list of open tasks) with the buttons at the top.</li>
         <li>In Checklist mode, drag tasks by the grip handle into your preferred order; it saves automatically. Tick a task's checkbox to complete it.</li></ol></div></details>
+      <details class="how"><summary>How to: Export your tasks to Markdown and import changes back</summary><div class="body"><ol>
+        <li>On "My tasks", click "Export tasks (.md)". The file contains every task assigned to you (not just the ones visible under your current filters): one block per task with its fields, description, comments, key findings and dependencies.</li>
+        <li>Edit the file in any text editor. Change field values (status, priority, stage, due date, estimate, blocker, task name), edit the Description or Comments text, write new text under "Add Comment" (it is appended to the existing comment), add one "- " bullet per new key finding under "Add Key Findings", and edit the "Dependencies" list (one "- &lt;task id&gt; — FS" line per predecessor; types are FS, SS, FF, SF). Keep each "## &lt;task id&gt; — name" heading as it is.</li>
+        <li>Click "Import tasks (.md)" and choose the file. A preview lists, per task, what will change, what is ignored and what is rejected, and why. Nothing is saved yet.</li>
+        <li>Click "Apply" to save. Tasks with a problem are rejected individually with a message; the rest still apply. Each change goes through the normal task save, so notifications, health scores and the audit log behave as for a manual edit.</li></ol>
+        <p class="muted">Task ID, Project ID and Responsible cannot be changed by import: if the file changes them the edit is ignored and reported (a Task ID that contradicts its heading rejects that task). Lines marked "read-only" (project name, additional assignees, last updated) and the existing key findings are ignored. A task assigned to someone else can't be changed. Importing needs the edit-tasks permission. Re-importing the same file does not duplicate comments or key findings.</p></div></details>
     </div></div>
 </section>
 
@@ -814,6 +820,10 @@ html{scroll-behavior:smooth}
   <div class="block-head"><span class="eyebrow">History</span><h2>Change log</h2></div>
   <p class="muted">Newest first. Add an entry whenever the app or this guide changes.</p>
   <div class="rels">
+    <div class="rel"><h3><span class="rel-v">3.2</span><span class="rel-note">2026-12-08</span></h3>
+      <ul>
+        <li><b>Added:</b> "Export tasks (.md)" and "Import tasks (.md)" on the My tasks page. Export downloads all tasks assigned to you as a Markdown file; import applies your edits back, including new comments, key findings and dependencies, after a preview. Task ID, Project ID and Responsible can't be changed by import.</li>
+      </ul></div>
     <div class="rel"><h3><span class="rel-v">3.0</span><span class="rel-note">2026-10-27</span></h3>
       <ul>
         <li><b>Updated:</b> the Process playbook section now points to the Innovation Playbook artifact for process information, replacing the "Not written yet" placeholder.</li>

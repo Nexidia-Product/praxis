@@ -12,6 +12,7 @@
     "smoke:db": "tsx scripts/smoke-db.ts",
     "smoke:projects": "tsx scripts/smoke-projects.ts",
     "smoke:tasks": "tsx scripts/smoke-tasks.ts",
+    "smoke:tasks-markdown": "tsx scripts/smoke-tasks-markdown.ts",
     "smoke:roadmap": "tsx scripts/smoke-roadmap.ts",
     "smoke:export": "tsx scripts/smoke-export.ts",
     "smoke:markdown-import": "tsx scripts/smoke-markdown-import.ts",
