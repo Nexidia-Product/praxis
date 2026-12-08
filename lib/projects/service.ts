@@ -21,6 +21,7 @@
  * logic. It just orchestrates.
  */
 
+import { keyCapabilityCapacity } from "@/lib/key-capabilities";
 import {
   ProjectRepository,
   SettingsRepository,
@@ -1899,8 +1900,6 @@ export async function deleteProject(
 
 /** Quarter string the dashboard speaks in, e.g. "2026-Q3". */
 const QUARTER_RE = /^\d{4}-Q[1-4]$/;
-/** Hard cap: at most this many key capabilities may share a quarter. */
-export const MAX_KEY_CAPABILITIES_PER_QUARTER = 2;
 
 export interface KeyCapabilityPatch {
   /** Flip the key-capability flag. Omit to leave as-is. */
@@ -1920,8 +1919,9 @@ export interface KeyCapabilityPatch {
  *   - A quarter must look like "YYYY-Q1".."YYYY-Q4".
  *   - A project that isn't a key capability can't hold a quarter slot —
  *     clearing the flag clears the quarter.
- *   - At most two key capabilities per quarter; assigning a third is
- *     rejected with a friendly error (not a DB constraint violation).
+ *   - At most two key capabilities per quarter through 2026 and three per
+ *     quarter beginning in 2027 (see `keyCapabilityCapacity`); exceeding
+ *     the cap is rejected with a friendly error (not a DB constraint violation).
  */
 export async function setKeyCapability(
   id: ProjectId,
@@ -1960,9 +1960,10 @@ export async function setKeyCapability(
         p.is_key_capability &&
         p.key_capability_quarter === nextQuarter,
     );
-    if (peers.length >= MAX_KEY_CAPABILITIES_PER_QUARTER) {
+    const cap = keyCapabilityCapacity(nextQuarter);
+    if (peers.length >= cap) {
       throw new ValidationError(
-        `${nextQuarter} already has ${MAX_KEY_CAPABILITIES_PER_QUARTER} key capabilities. Unassign one before adding another.`,
+        `${nextQuarter} already has ${cap} key capabilities. Unassign one before adding another.`,
       );
     }
   }

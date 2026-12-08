@@ -626,7 +626,7 @@ const paragraphs: Para[] = [
   li("Export roadmap to PPTX — generate the PowerPoint deck. Default: PL."),
   h2("Insights"),
   li("View velocity dashboard — open the velocity & throughput dashboard. Default: PL, TM, V."),
-  li("Manage key capabilities — designate projects and assign quarters (max two per quarter). Default: Admin only."),
+  li("Manage key capabilities — designate projects and assign quarters (max two per quarter through 2026, three from 2027). Default: Admin only."),
   li("View Resources insights — open Insights → Resources (defaults to your team). Default: PL."),
   li("View all resources — see every resource, not just your team. Default: PL."),
   h2("Administration"),
