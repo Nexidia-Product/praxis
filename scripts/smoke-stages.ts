@@ -38,23 +38,31 @@ assert.equal(stagesForTrack(trackA).at(-1), STAGE_LAST);
 assert.deepEqual(stagesForTrack(trackB), [
   "Qualification",
   "Prioritization",
-  "Development",
-  "Testing",
+  "Kickoff",
+  "Analysis and EDA",
+  "Approach Review",
+  "Initial Revisions",
+  "Initiate Cognigy Build",
+  "Deck Review",
+  "Manager Review",
   "Signoff",
+  "Handoff",
   "Integration",
-  "Release",
+  "Cognigy Build",
+  "Final Build",
+  "Publish",
   "Productization",
   "Services Validation",
   "Services Signoff",
   "Adoption",
 ]);
-for (const s of ["Development", "Testing", "Signoff", "Integration", "Release"]) {
+for (const s of ["Kickoff", "Cognigy Build", "Final Build", "Signoff", "Integration", "Publish"]) {
   assert.equal(hasReachedProductization(trackB, s), false, `Track B ${s} is before Productization`);
 }
 for (const s of ["Productization", "Services Validation", "Services Signoff", "Adoption"]) {
   assert.equal(hasReachedProductization(trackB, s), true, `Track B ${s} counts as shipped`);
 }
-assert.equal(closedOutStage(trackB, "Testing"), "Productization");
+assert.equal(closedOutStage(trackB, "Final Build"), "Productization");
 assert.equal(closedOutStage(trackB, "Services Validation"), "Services Validation", "closing out never moves a project backwards");
 assert.equal(closedOutStage(trackB, "Adoption"), "Adoption");
 

@@ -298,12 +298,22 @@ const TRACK_MIDDLE_STAGES: Record<string, string[]> = {
     "Final Visualization",
     "Release",
   ],
+  // Track B follows the Prism Track B path: Track A's analysis and review
+  // stages, then a Cognigy build in place of the visualization build.
   "Track B - Cognigy bot inputs": [
-    "Development",
-    "Testing",
+    "Kickoff",
+    "Analysis and EDA",
+    "Approach Review",
+    "Initial Revisions",
+    "Initiate Cognigy Build",
+    "Deck Review",
+    "Manager Review",
     "Signoff",
+    "Handoff",
     "Integration",
-    "Release",
+    "Cognigy Build",
+    "Final Build",
+    "Publish",
   ],
   "Track D - UI/Application": [
     "Development",

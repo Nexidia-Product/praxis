@@ -49,6 +49,8 @@
     "ai:list-models": "tsx --env-file=.env.local scripts/ai-list-models.ts",
     "seed:document-skills": "tsx --env-file=.env.local scripts/seed-document-skills.ts",
     "seed:visualization-template": "tsx --env-file=.env.local scripts/seed-visualization-template.ts",
+    "seed:cognigy-template": "tsx --env-file=.env.local scripts/seed-cognigy-template.ts",
+    "migrate:track-b-stages": "tsx --env-file=.env.local scripts/migrate-track-b-stages.ts",
     "patch:task-schedule-anchors": "tsx --env-file=.env.local scripts/patch-task-schedule-anchors.ts",
     "inspect:project-schedule": "tsx --env-file=.env.local scripts/inspect-project-schedule.ts",
     "prepare:branding": "tsx scripts/prepare-branding.ts"
