@@ -39,6 +39,7 @@ import type { MentionableUser } from "@/components/shared/mention-textarea";
 import { TasksTable } from "./tasks-table";
 import { MyTasksChecklist } from "./my-tasks-checklist";
 import { TaskFormModal } from "./form-modal";
+import { MarkdownTransfer } from "./markdown-transfer";
 
 type Mode = "list" | "checklist";
 
@@ -188,6 +189,8 @@ export function MyTasksView({
           </button>
         ) : null}
       </div>
+
+      <MarkdownTransfer canEdit={canEdit} />
 
       {mode === "checklist" ? (
         <p className="text-xs text-gray-500">
