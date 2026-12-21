@@ -114,6 +114,19 @@ export function formatQuarter(quarter: string): string {
   return `Q${m[2]} ${m[1]}`;
 }
 
+/** First year that allows the larger per-quarter allotment. */
+const EXPANDED_CAPACITY_FROM_YEAR = 2027;
+
+/**
+ * How many key capabilities a quarter may hold: two through 2026, three
+ * per quarter beginning in 2027. Non-quarter strings get the base cap.
+ */
+export function keyCapabilityCapacity(quarter: string): number {
+  const m = QUARTER_RE.exec(quarter);
+  if (!m) return 2;
+  return Number(m[1]) >= EXPANDED_CAPACITY_FROM_YEAR ? 3 : 2;
+}
+
 export function isValidQuarter(quarter: string): boolean {
   return QUARTER_RE.test(quarter);
 }

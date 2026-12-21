@@ -576,7 +576,7 @@ export interface Project {
    * Calendar quarter this key capability is committed to, as
    * `"YYYY-Q1".."YYYY-Q4"`, or null when it's a key capability that
    * hasn't been slotted into a quarter yet. At most two key-capability
-   * projects may share a quarter (enforced in the service layer).
+   * projects may share a quarter through 2026, three from 2027 (enforced in the service layer).
    * Only meaningful when `is_key_capability` is true.
    */
   key_capability_quarter: string | null;
