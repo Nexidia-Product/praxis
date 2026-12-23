@@ -15,7 +15,11 @@ import {
   ProjectRepository,
   UseCaseRepository,
 } from "@/lib/db";
-import { OBJECTIVES, SECONDARY_OBJECTIVE_OPTIONS } from "@/lib/projects/display";
+import {
+  OBJECTIVES,
+  SECONDARY_OBJECTIVE_OPTIONS,
+  USE_CASE_LEVERS,
+} from "@/lib/projects/display";
 import { UseCasesAdmin } from "@/components/admin/use-cases-admin";
 import { PolarisShell, PolarisPageHeader } from "@/components/polaris/Shell";
 
@@ -46,6 +50,7 @@ export default async function UseCasesAdminPage() {
         initialUseCases={useCases}
         projects={projects}
         primaryOptions={OBJECTIVES}
+        leverOptions={USE_CASE_LEVERS}
         secondaryOptions={SECONDARY_OBJECTIVE_OPTIONS}
         niceProducts={niceProducts}
       />

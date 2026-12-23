@@ -862,6 +862,16 @@ export interface UseCase {
    * duplicates the primary.
    */
   secondary_objectives: string[];
+  /**
+   * Lever the use case sits under, from `USE_CASE_LEVERS`
+   * (lib/projects/display.ts). Null until one is chosen.
+   */
+  lever: string | null;
+  /**
+   * Whether the use case is part of the blended assessment (the priority
+   * use cases of the Agentic Analytics register).
+   */
+  in_blended_assessment: boolean;
   /** Projects in this use case, by `YYYY-NNN` ID. Order is preserved. */
   member_project_ids: ProjectId[];
   /** Outcomes this use case is meant to achieve; projects pick which they support. */

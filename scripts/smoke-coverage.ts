@@ -155,7 +155,7 @@ assert.deepEqual(graph.pillars.map((p) => p.pillar), [
   "Revenue",
   "Compliance",
   "Customer Experience",
-  "Agent Experience",
+  "Employee Experience",
 ]);
 const pillar = graph.pillars[0];
 assert.equal(pillar.useCases.length, 1);

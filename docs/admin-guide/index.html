@@ -7,7 +7,7 @@
   Kept in the repo at docs/admin-guide/index.html and republished to the same artifact URL.
   When the app changes: edit the matching section, add a row to the Change log, bump "updated" in #build-info.
 -->
-<script id="build-info" type="application/json">{"updated":"2026-12-08","guide":"3.2","base":"Praxis main after PR #77"}</script>
+<script id="build-info" type="application/json">{"updated":"2026-12-23","guide":"3.4","base":"Praxis main after PR #77"}</script>
 <style>
 /* Layout concept: sticky section index on the left, single reading column on the right.
    Reference-style page: task accordions, matrices, callouts, release-style change log. */
@@ -614,11 +614,11 @@ html{scroll-behavior:smooth}
     <p>The configuration above (health thresholds, branding, notification defaults, custom field definitions, saved Kanban views, the role-permission map, project-value extensions, resource settings, portfolio quadrant labels and AI model selection) persists in a single application settings record. The application reads it defensively, so a record missing a newer field still loads with sensible defaults.</p></div>
 
   <div class="sub"><h3><span class="no">14.5</span>Use cases</h3>
-    <p>Admin, Use cases (permission: manage use cases). Top-level groupings tied to organizational objectives. Each has a name, description, a primary objective, optional secondary objectives, the NiCE products it aligns to, the outcomes it is meant to achieve, and its member projects. A project belongs to at most one use case, and its quick view shows it. Projects pick which of their use case's outcomes they support on the project form.</p>
+    <p>Admin, Use cases (permission: manage use cases). Top-level groupings tied to organizational objectives. Each has a name, description, a lever (Prevent, Automate, Augment, Optimize or Outside the levers), a "part of the blended assessment" flag, a primary objective, optional secondary objectives, the NiCE products it aligns to, the outcomes it is meant to achieve, and its member projects. A project belongs to at most one use case, and its quick view shows it. Projects pick which of their use case's outcomes they support on the project form.</p>
     <div class="howlist">
       <details class="how"><summary>How to: Create a use case</summary><div class="body"><ol>
         <li>Open Admin, "Use cases" and click "+ New use case".</li>
-        <li>Enter the name and description, choose the primary objective and any secondary objectives, and select aligned NiCE products.</li>
+        <li>Enter the name and description, choose the lever, tick "Part of the blended assessment" if it belongs to the 15 priority use cases, choose the primary objective and any secondary objectives, and select aligned NiCE products.</li>
         <li>Add the outcomes the use case should achieve.</li>
         <li>Search for and add member projects. A project can belong to only one use case.</li>
         <li>Save.</li></ol></div></details>
@@ -796,7 +796,7 @@ html{scroll-behavior:smooth}
   <div class="sub"><h3>Other fixed lists</h3>
     <dl class="kv">
       <dt>Program</dt><dd>Innovation, Complaints, UI Maintenance (extensible).</dd>
-      <dt>Objective</dt><dd>Cost-to-Serve, Revenue, Compliance, Customer Experience, Agent Experience, Complaints, Other. Not extensible. "Complaints" and "Other" can only be a primary objective, never a secondary one.</dd>
+      <dt>Objective</dt><dd>Cost-to-Serve, Revenue, Compliance, Customer Experience, Employee Experience, Complaints, Other. Not extensible. "Complaints" and "Other" can only be a primary objective, never a secondary one.</dd>
       <dt>Visualization type</dt><dd>Data Only, Function Update, New Visualization, New Page, New Cognigy Build, None. Not extensible.</dd>
       <dt>Priority</dt><dd>Critical, High, Medium, Low (extensible; custom priorities carry a rank).</dd>
       <dt>Task status</dt><dd>Not Started, Awaiting Dependency, In Progress, Blocked, Delayed, On Hold, Under Review, Complete, Canceled. Not extensible.</dd>
@@ -809,7 +809,7 @@ html{scroll-behavior:smooth}
   <div class="block-head"><span class="eyebrow">Appendix C · Reference</span><h2>Page &amp; navigation inventory</h2></div>
   <div class="cards">
     <div class="card"><span class="n">Workspace</span><ul><li><b>Home:</b> at-a-glance summary and recent activity.</li><li><b>Projects:</b> the project list and quick-view panels.</li><li><b>Tasks / My tasks:</b> all tasks, and your own.</li><li><b>Roadmap:</b> four views on one page.</li><li><b>Groups:</b> named clusters of related projects. Read needs view projects; creating and editing needs edit projects.</li></ul></div>
-    <div class="card"><span class="n">Insights</span><ul><li><b>Executive view:</b> read-only rollup of the Innovation portfolio by objective for a chosen quarter, for screen-sharing. Scope is Innovation and the five core objectives.</li><li><b>Program coverage:</b> objective to use case to supporting projects, with outcomes and delivery state.</li><li><b>Velocity, Resources:</b> Sections 9.1 and 9.3.</li><li><b>Work in progress, Post-deployment:</b> Section 9.2.</li><li><b>Application release:</b> projects sharing a Target Application Deployment Date, with progress, stage, objective, blockers and schedule risk. Releases fall every other Friday.</li><li><b>Key findings:</b> the latest key finding on each task of a chosen project.</li><li><b>Key capabilities:</b> Section 10.</li><li><b>Ideas:</b> Section 7.</li></ul></div>
+    <div class="card"><span class="n">Insights</span><ul><li><b>Executive view:</b> read-only rollup of the Innovation portfolio by objective, and by use-case lever, for a chosen quarter, for screen-sharing. The deck export adds a matching "by lever" summary slide. Scope is Innovation and the five core objectives.</li><li><b>Program coverage:</b> objective to use case to supporting projects, with outcomes and delivery state.</li><li><b>Velocity, Resources:</b> Sections 9.1 and 9.3.</li><li><b>Work in progress, Post-deployment:</b> Section 9.2.</li><li><b>Application release:</b> projects sharing a Target Application Deployment Date, with progress, stage, objective, blockers and schedule risk. Releases fall every other Friday.</li><li><b>Key findings:</b> the latest key finding on each task of a chosen project.</li><li><b>Key capabilities:</b> Section 10.</li><li><b>Ideas:</b> Section 7.</li></ul></div>
     <div class="card"><span class="n">Admin</span><ul><li><b>Resource management:</b> Users, Roles &amp; permissions, Resource thresholds.</li><li><b>Configuration:</b> Custom fields, Project values, Outcomes, Portfolio quadrants, Health thresholds, AI.</li><li><b>Templates, Use cases, NiCE products, Notifications, Audit log.</b></li></ul></div>
     <div class="card"><span class="n">Other pages</span><ul><li><b>Profile, Notifications:</b> your notification preferences.</li><li><b>Submit:</b> the public idea portal (no sign-in).</li><li><b>Auth:</b> login, forgot and reset password, invite acceptance.</li><li><b>403:</b> the "not authorized" page.</li></ul></div>
   </div>
@@ -820,6 +820,12 @@ html{scroll-behavior:smooth}
   <div class="block-head"><span class="eyebrow">History</span><h2>Change log</h2></div>
   <p class="muted">Newest first. Add an entry whenever the app or this guide changes.</p>
   <div class="rels">
+    <div class="rel"><h3><span class="rel-v">3.4</span><span class="rel-note">2026-12-23</span></h3>
+      <ul>
+        <li><b>Added:</b> a Lever and a "Part of the blended assessment" flag on each use case; a "By lever" rollup on the Executive view and a lever summary slide in the executive deck.</li>
+        <li><b>Changed:</b> the "Agent Experience" objective is now "Employee Experience". Use cases were realigned to the Agentic Analytics foundation specification (39 use cases) and secondary objectives follow the specification.</li>
+      </ul></div>
+    <div class="rel"><h3><span class="rel-v">3.3</span><span class="rel-note">2026-12-21</span></h3><ul><li><b>Updated:</b> Track B (Cognigy bot inputs) now follows the Prism Track B path. Its stages before Productization are Kickoff, Analysis and EDA, Approach Review, Initial Revisions, Initiate Cognigy Build, Deck Review, Manager Review, Signoff, Handoff, Integration, Cognigy Build, Final Build and Publish (Appendix B). Existing Track B projects and tasks were moved over: Development became Cognigy Build, Testing became Final Build and Release became Publish.</li><li><b>Added:</b> a "Cognigy Template" task template for Track B, with 37 tasks across the new stages. Durations and owners are copied from the Visualization Template where a task carries over; the tasks with no equivalent there (such as Buildout Project Details and the publish and test tasks) use a one-day placeholder duration to adjust under Admin, Templates.</li></ul></div>
     <div class="rel"><h3><span class="rel-v">3.2</span><span class="rel-note">2026-12-08</span></h3>
       <ul>
         <li><b>Added:</b> "Export tasks (.md)" and "Import tasks (.md)" on the My tasks page. Export downloads all tasks assigned to you as a Markdown file; import applies your edits back, including new comments, key findings and dependencies, after a preview. Task ID, Project ID and Responsible can't be changed by import.</li>

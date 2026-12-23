@@ -156,9 +156,22 @@ export const OBJECTIVES: string[] = [
   "Revenue",
   "Compliance",
   "Customer Experience",
-  "Agent Experience",
+  "Employee Experience",
   "Complaints",
   "Other",
+];
+
+/**
+ * The levers a use case can sit under (Agentic Analytics foundation
+ * specification). `Outside the levers` is for use cases that do not act
+ * through a lever (Risks and Controls, Complaints Management, ...).
+ */
+export const USE_CASE_LEVERS: string[] = [
+  "Prevent",
+  "Automate",
+  "Augment",
+  "Optimize",
+  "Outside the levers",
 ];
 
 /**

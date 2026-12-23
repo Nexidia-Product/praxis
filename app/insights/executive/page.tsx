@@ -45,7 +45,7 @@ export default async function ExecutivePage({ searchParams }: PageProps) {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const [{ today, entries, noPillarCount }, niceProducts] = await Promise.all([
+  const [{ today, entries, noPillarCount, leverByUseCase }, niceProducts] = await Promise.all([
     loadExecutiveData(session, productFilter),
     NiceProductRepository.getAll(),
   ]);
@@ -56,7 +56,7 @@ export default async function ExecutivePage({ searchParams }: PageProps) {
       ? requestedScope
       : quarterOfDate(today);
 
-  const view = buildExecutiveView({ entries, scope, today });
+  const view = buildExecutiveView({ entries, scope, today, leverByUseCase });
   const upcoming = upcomingReleases(entries, today);
 
   return (

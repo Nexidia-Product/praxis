@@ -24,6 +24,7 @@ import {
   STAGE_SECOND,
   SECONDARY_OBJECTIVE_OPTIONS,
   SYSTEM_PROGRAMS,
+  USE_CASE_LEVERS,
   hasReachedProductization,
   isAdminProject,
 } from "@/lib/projects/display";
@@ -57,25 +58,39 @@ export interface ExecUseCaseGroup {
   projects: ExecProject[];
 }
 
+export interface ExecCounts {
+  total: number;
+  qualifying: number;
+  inProgress: number;
+  released: number;
+  missed: number;
+  atRisk: number;
+  blocked: number;
+  undocumented: number;
+}
+
 export interface ExecPillar {
   pillar: string;
   projects: ExecProject[];
   groups: ExecUseCaseGroup[];
-  counts: {
-    total: number;
-    qualifying: number;
-    inProgress: number;
-    released: number;
-    missed: number;
-    atRisk: number;
-    blocked: number;
-    undocumented: number;
-  };
+  counts: ExecCounts;
 }
+
+/** Roll-up of the same projects by the lever of their use case (F-65). */
+export interface ExecLever {
+  lever: string;
+  projects: ExecProject[];
+  counts: ExecCounts;
+}
+
+/** Bucket for projects whose use case has no lever set. */
+export const NO_LEVER = "No lever set";
 
 export interface ExecutiveView {
   scope: string;
   pillars: ExecPillar[];
+  /** Same projects rolled up by lever; levers with no projects are omitted. */
+  levers: ExecLever[];
   /** Missed / at-risk / blocked projects in scope, worst first. */
   needsAttention: ExecProject[];
   totalShown: number;
@@ -173,9 +188,26 @@ export function inScope(
   return scope === currentQuarter && ep.carriedOver;
 }
 
+function countsOf(projects: ExecProject[]): ExecCounts {
+  return {
+    total: projects.length,
+    qualifying: projects.filter((p) => p.phase === "qualifying").length,
+    inProgress: projects.filter((p) => p.phase === "inProgress").length,
+    released: projects.filter((p) => p.phase === "released").length,
+    missed: projects.filter((p) => p.entry.missedDelivery).length,
+    atRisk: projects.filter((p) => p.entry.atRisk && !p.entry.missedDelivery)
+      .length,
+    blocked: projects.filter((p) => p.entry.blockers.length > 0).length,
+    undocumented: projects.filter((p) => p.missingSupports || p.missingBenefits)
+      .length,
+  };
+}
+
 export interface BuildExecutiveInput {
   /** Entries for eligible (pillar-assigned Innovation) projects only. */
   entries: ReleaseProjectEntry[];
+  /** Use case name -> lever, for the roll-up by lever. */
+  leverByUseCase?: Record<string, string | null>;
   scope: string;
   today: IsoDate;
 }
@@ -217,22 +249,25 @@ export function buildExecutiveView(input: BuildExecutiveInput): ExecutiveView {
       pillar,
       projects,
       groups,
-      counts: {
-        total: projects.length,
-        qualifying: projects.filter((p) => p.phase === "qualifying").length,
-        inProgress: projects.filter((p) => p.phase === "inProgress").length,
-        released: projects.filter((p) => p.phase === "released").length,
-        missed: projects.filter((p) => p.entry.missedDelivery).length,
-        atRisk: projects.filter(
-          (p) => p.entry.atRisk && !p.entry.missedDelivery,
-        ).length,
-        blocked: projects.filter((p) => p.entry.blockers.length > 0).length,
-        undocumented: projects.filter(
-          (p) => p.missingSupports || p.missingBenefits,
-        ).length,
-      },
+      counts: countsOf(projects),
     };
   });
+
+  const byLever = new Map<string, ExecProject[]>();
+  for (const ep of scoped) {
+    const useCase = ep.entry.useCaseNames[0];
+    const lever =
+      (useCase ? input.leverByUseCase?.[useCase] : null) ?? NO_LEVER;
+    const arr = byLever.get(lever);
+    if (arr) arr.push(ep);
+    else byLever.set(lever, [ep]);
+  }
+  const levers: ExecLever[] = [...USE_CASE_LEVERS, NO_LEVER]
+    .filter((lever) => byLever.has(lever))
+    .map((lever) => {
+      const projects = byLever.get(lever) as ExecProject[];
+      return { lever, projects, counts: countsOf(projects) };
+    });
 
   const needsAttention = scoped
     .filter(
@@ -252,6 +287,7 @@ export function buildExecutiveView(input: BuildExecutiveInput): ExecutiveView {
   return {
     scope: input.scope,
     pillars,
+    levers,
     needsAttention,
     totalShown: scoped.length,
   };

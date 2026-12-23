@@ -26,7 +26,7 @@ links and post-Productization stage support (section 8.4). That concept is
 
 - Every work item must ultimately align with an objective. For innovation work
   there are 5 pillars/objectives: **Cost-to-Serve, Revenue, Compliance, Customer
-  Experience, Agent Experience**. A few additional ones (Complaints, Other)
+  Experience, Employee Experience**. A few additional ones (Complaints, Other)
   cover work that supports the pillars only indirectly.
 - Everything needs a home in how it influences the business, in a way the
   C-suite will buy into.
