@@ -20,6 +20,7 @@ import { ExecutiveDeckModal } from "@/components/insights/executive-deck-modal";
 import {
   UNSCHEDULED,
   type ExecPillar,
+  type ExecCounts,
   type ExecProject,
   type ExecutiveView as ExecutiveViewData,
   type ScopeOption,
@@ -135,9 +136,23 @@ export function ExecutiveView({
       {/* Pillar tiles */}
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(210px,1fr))]">
         {view.pillars.map((p) => (
-          <PillarTile key={p.pillar} pillar={p} />
+          <PillarTile key={p.pillar} name={p.pillar} counts={p.counts} />
         ))}
       </div>
+
+      {/* Roll-up by lever (same projects, grouped by their use case's lever) */}
+      {view.levers.length > 0 ? (
+        <div>
+          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+            By lever
+          </h2>
+          <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(210px,1fr))]">
+            {view.levers.map((l) => (
+              <PillarTile key={l.lever} name={l.lever} counts={l.counts} />
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Upcoming releases */}
@@ -235,12 +250,12 @@ export function ExecutiveView({
   );
 }
 
-function PillarTile({ pillar }: { pillar: ExecPillar }) {
-  const c = pillar.counts;
+function PillarTile({ name, counts }: { name: string; counts: ExecCounts }) {
+  const c = counts;
   return (
     <div className="rounded-md border border-gray-200 bg-white p-3 shadow-sm">
       <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-        {pillar.pillar}
+        {name}
       </div>
       <div className="mt-1 text-3xl font-semibold text-gray-900">{c.total}</div>
       <div className="text-xs text-gray-500">

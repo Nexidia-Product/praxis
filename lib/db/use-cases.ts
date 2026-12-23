@@ -61,6 +61,8 @@ export const UseCaseRepository = {
         description: input.description,
         primary_objective: input.primary_objective,
         secondary_objectives: input.secondary_objectives,
+        lever: input.lever ?? null,
+        in_blended_assessment: input.in_blended_assessment ?? false,
         member_project_ids: input.member_project_ids,
         outcomes: input.outcomes ?? [],
         nice_product_ids: input.nice_product_ids ?? [],

@@ -17,7 +17,11 @@ import {
   type UserId,
 } from "@/lib/db";
 import { audit } from "@/lib/audit/service";
-import { OBJECTIVES, SECONDARY_OBJECTIVE_OPTIONS } from "@/lib/projects/display";
+import {
+  OBJECTIVES,
+  SECONDARY_OBJECTIVE_OPTIONS,
+  USE_CASE_LEVERS,
+} from "@/lib/projects/display";
 import { randomUUID } from "node:crypto";
 import {
   reconcileProductLinks,
@@ -51,6 +55,10 @@ export interface UseCasePayload {
   description?: unknown;
   primary_objective?: unknown;
   secondary_objectives?: unknown;
+  /** One of `USE_CASE_LEVERS`, or null/"" for none. */
+  lever?: unknown;
+  /** Part of the blended assessment (boolean). */
+  in_blended_assessment?: unknown;
   member_project_ids?: unknown;
   /**
    * Outcomes the use case is meant to achieve: `[{ id?, text }]`. Existing
@@ -85,6 +93,8 @@ export async function createUseCase(
   const description = validateDescription(payload.description);
   const primary = validatePrimary(payload.primary_objective, true);
   const secondary = validateSecondary(payload.secondary_objectives, primary);
+  const lever = validateLever(payload.lever);
+  const blended = validateBlended(payload.in_blended_assessment) ?? false;
   const move = payload.move_projects === true;
   const members = await validateMembers(payload.member_project_ids, null, move);
   const outcomes = validateOutcomes(payload.outcomes);
@@ -95,6 +105,8 @@ export async function createUseCase(
     description,
     primary_objective: primary,
     secondary_objectives: secondary,
+    lever,
+    in_blended_assessment: blended,
     member_project_ids: members,
     outcomes,
     nice_product_ids: productIds,
@@ -151,6 +163,10 @@ export async function updateUseCase(
     );
     patch.primary_objective = primary;
     patch.secondary_objectives = secondary;
+  }
+  if (payload.lever !== undefined) patch.lever = validateLever(payload.lever);
+  if (payload.in_blended_assessment !== undefined) {
+    patch.in_blended_assessment = validateBlended(payload.in_blended_assessment);
   }
   if (payload.member_project_ids !== undefined) {
     patch.member_project_ids = await validateMembers(
@@ -319,6 +335,24 @@ function validatePrimary(raw: unknown, required: boolean): string | null {
     throw new ValidationError(
       `Unknown primary_objective ${JSON.stringify(raw)}. Allowed: ${OBJECTIVES.join(", ")}.`,
     );
+  }
+  return raw;
+}
+
+function validateLever(raw: unknown): string | null {
+  if (raw === undefined || raw === null || raw === "") return null;
+  if (typeof raw !== "string" || !USE_CASE_LEVERS.includes(raw)) {
+    throw new ValidationError(
+      `Unknown lever ${JSON.stringify(raw)}. Allowed: ${USE_CASE_LEVERS.join(", ")}.`,
+    );
+  }
+  return raw;
+}
+
+function validateBlended(raw: unknown): boolean | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw !== "boolean") {
+    throw new ValidationError("in_blended_assessment must be true or false.");
   }
   return raw;
 }
@@ -547,6 +581,14 @@ function summarizeChange(before: UseCase, after: UseCase): string {
   }
   if (secRemoved.length > 0) {
     parts.push(`secondary objectives removed: ${secRemoved.join(", ")}`);
+  }
+  if ((before.lever ?? null) !== (after.lever ?? null)) {
+    parts.push(`lever: ${before.lever ?? "none"} → ${after.lever ?? "none"}`);
+  }
+  if (Boolean(before.in_blended_assessment) !== Boolean(after.in_blended_assessment)) {
+    parts.push(
+      `blended assessment: ${before.in_blended_assessment ? "yes" : "no"} → ${after.in_blended_assessment ? "yes" : "no"}`,
+    );
   }
   const beforeOutcomes = before.outcomes ?? [];
   const afterOutcomes = after.outcomes ?? [];

@@ -21,6 +21,8 @@ interface Props {
   projects: Project[];
   primaryOptions: string[];
   secondaryOptions: string[];
+  /** Levers a use case can sit under (USE_CASE_LEVERS). */
+  leverOptions: string[];
   /** Full NiCE product catalogue (deprecated included). */
   niceProducts: NiceProduct[];
 }
@@ -30,6 +32,9 @@ interface UseCasePayload {
   description: string;
   primary_objective: string;
   secondary_objectives: string[];
+  /** One of the lever options, or "" for none. */
+  lever: string;
+  in_blended_assessment: boolean;
   member_project_ids: ProjectId[];
   /** Outcomes of the use case; id is set for existing ones so project picks survive edits. */
   outcomes: { id?: string; text: string }[];
@@ -51,6 +56,7 @@ export function UseCasesAdmin({
   projects,
   primaryOptions,
   secondaryOptions,
+  leverOptions,
   niceProducts,
 }: Props) {
   const [useCases, setUseCases] = useState<UseCase[]>(initialUseCases);
@@ -256,6 +262,34 @@ export function UseCasesAdmin({
                         No primary objective
                       </span>
                     )}
+                    {uc.lever ? (
+                      <span
+                        title="Lever"
+                        style={{
+                          border: "1px solid var(--border)",
+                          borderRadius: 4,
+                          padding: "1px 8px",
+                          fontSize: "var(--fs-xs)",
+                          color: "var(--t2)",
+                        }}
+                      >
+                        {uc.lever}
+                      </span>
+                    ) : null}
+                    {uc.in_blended_assessment ? (
+                      <span
+                        title="Part of the blended assessment"
+                        style={{
+                          border: "1px solid var(--border)",
+                          borderRadius: 4,
+                          padding: "1px 8px",
+                          fontSize: "var(--fs-xs)",
+                          color: "var(--t2)",
+                        }}
+                      >
+                        Blended assessment
+                      </span>
+                    ) : null}
                     {(uc.nice_product_ids ?? []).map((id) => (
                       <span
                         key={id}
@@ -425,6 +459,7 @@ export function UseCasesAdmin({
           projects={projects}
           primaryOptions={primaryOptions}
           secondaryOptions={secondaryOptions}
+          leverOptions={leverOptions}
           niceProducts={niceProducts}
           useCases={useCases}
           onClose={() => setCreating(false)}
@@ -437,6 +472,7 @@ export function UseCasesAdmin({
           projects={projects}
           primaryOptions={primaryOptions}
           secondaryOptions={secondaryOptions}
+          leverOptions={leverOptions}
           niceProducts={niceProducts}
           useCases={useCases}
           onClose={() => setEditing(null)}
@@ -464,6 +500,7 @@ interface FormModalProps {
   projects: Project[];
   primaryOptions: string[];
   secondaryOptions: string[];
+  leverOptions: string[];
   niceProducts: NiceProduct[];
   useCases: UseCase[];
   onClose: () => void;
@@ -475,6 +512,7 @@ function UseCaseFormModal({
   projects,
   primaryOptions,
   secondaryOptions,
+  leverOptions,
   niceProducts,
   useCases,
   onClose,
@@ -487,6 +525,10 @@ function UseCaseFormModal({
   );
   const [secondary, setSecondary] = useState<string[]>(
     useCase?.secondary_objectives ?? [],
+  );
+  const [lever, setLever] = useState<string>(useCase?.lever ?? "");
+  const [blended, setBlended] = useState<boolean>(
+    useCase?.in_blended_assessment ?? false,
   );
   // Outcomes are edited as drafts: id is kept for existing outcomes so
   // the projects that picked them keep their selection when text changes.
@@ -596,6 +638,8 @@ function UseCaseFormModal({
         description: description.trim(),
         primary_objective: primary,
         secondary_objectives: secondary,
+        lever,
+        in_blended_assessment: blended,
         member_project_ids: memberIds,
         nice_product_ids: productIds,
         outcomes: outcomes
@@ -806,6 +850,47 @@ function UseCaseFormModal({
               </div>
             )}
           </fieldset>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px", alignItems: "flex-end" }}>
+            <div style={{ minWidth: 220 }}>
+              <label htmlFor="uc-lever" style={LABEL_STYLE}>
+                Lever
+              </label>
+              <select
+                id="uc-lever"
+                className="pol-input"
+                value={lever}
+                onChange={(e) => setLever(e.target.value)}
+                disabled={busy}
+                style={{ width: "100%" }}
+              >
+                <option value="">None</option>
+                {leverOptions.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <label
+              style={{
+                display: "inline-flex",
+                gap: 6,
+                alignItems: "center",
+                fontSize: "var(--fs-sm)",
+                cursor: "pointer",
+                paddingBottom: 6,
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={blended}
+                onChange={(e) => setBlended(e.target.checked)}
+                disabled={busy}
+              />
+              Part of the blended assessment
+            </label>
+          </div>
 
           <div>
             <label htmlFor="uc-primary" style={LABEL_STYLE}>

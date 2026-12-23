@@ -25,6 +25,7 @@ import {
   UNSCHEDULED,
   buildExecutiveView,
   quarterOfDate,
+  NO_LEVER,
   riskStatus,
   upcomingReleases,
   type ExecProject,
@@ -129,7 +130,17 @@ export interface SummaryRow {
 }
 
 export type DeckSlidePlan =
-  | { kind: "summary"; scopeLabel: string; rows: SummaryRow[]; total: SummaryRow; footnote: string }
+  | {
+      kind: "summary";
+      scopeLabel: string;
+      rows: SummaryRow[];
+      total: SummaryRow;
+      footnote: string;
+      /** Slide title; defaults to "Portfolio summary". */
+      heading?: string;
+      /** First column header; defaults to "Pillar". */
+      firstColumn?: string;
+    }
   | { kind: "pillar"; pillar: string; scopeLabel: string; page: number; pages: number; totalProjects: number; rows: ProjectRow[]; detailed: boolean }
   | { kind: "delivered"; scopeLabel: string; page: number; pages: number; totalProjects: number; rows: ProjectRow[]; detailed: boolean }
   | { kind: "attention"; scopeLabel: string; page: number; pages: number; totalProjects: number; rows: ProjectRow[] }
@@ -225,13 +236,15 @@ function summaryRow(label: string, projects: ExecProject[]): SummaryRow {
 
 export interface BuildDeckInput {
   entries: ReleaseProjectEntry[];
+  /** Use case name -> lever, for the roll-up by lever. */
+  leverByUseCase?: Record<string, string | null>;
   today: IsoDate;
   noPillarCount: number;
   options: DeckOptions;
 }
 
 export function buildDeckPlan(input: BuildDeckInput): DeckPlan {
-  const { entries, today, noPillarCount, options } = input;
+  const { entries, today, noPillarCount, options, leverByUseCase } = input;
   const pillars = EXEC_PILLARS.filter((p) => options.pillars.includes(p));
   const wanted = new Set(options.sections);
   const detailed = options.detail === "detailed";
@@ -243,6 +256,7 @@ export function buildDeckPlan(input: BuildDeckInput): DeckPlan {
     entries,
     scope: options.scope,
     today,
+    leverByUseCase,
   });
   const chosen = full.pillars.filter((p) => pillars.includes(p.pillar));
   const chosenProjects = chosen.flatMap((p) => p.projects);
@@ -262,6 +276,33 @@ export function buildDeckPlan(input: BuildDeckInput): DeckPlan {
           ? ` ${noPillarCount} Innovation project${noPillarCount === 1 ? " has" : "s have"} no pillar assigned yet and ${noPillarCount === 1 ? "is" : "are"} not included.`
           : ""),
     });
+  }
+
+  if (wanted.has("summary")) {
+    // The same portfolio rolled up by lever (F-65), beside the pillar roll-up.
+    const leverRows = full.levers
+      .map((l) =>
+        summaryRow(
+          l.lever,
+          l.projects.filter((p) =>
+            pillars.includes(p.entry.project.primary_objective ?? ""),
+          ),
+        ),
+      )
+      .filter((r) => r.total > 0);
+    // Skip the slide until at least one use case has a lever.
+    if (leverRows.some((r) => r.label !== NO_LEVER)) {
+      slides.push({
+        kind: "summary",
+        scopeLabel,
+        heading: "Portfolio summary by lever",
+        firstColumn: "Lever",
+        rows: leverRows,
+        total: summaryRow("All levers", chosenProjects),
+        footnote:
+          "The same projects as the pillar summary, grouped by the lever of their use case.",
+      });
+    }
   }
 
   if (wanted.has("delivered")) {

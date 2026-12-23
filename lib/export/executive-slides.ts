@@ -141,9 +141,9 @@ function drawSummary(
 ): void {
   const slide = pptx.addSlide();
   setContentBackground(slide, b);
-  addHeader(slide, b, "Portfolio summary", plan.scopeLabel);
+  addHeader(slide, b, plan.heading ?? "Portfolio summary", plan.scopeLabel);
 
-  const head = ["Pillar", "Projects", "Qualifying", "In progress", "Released", "Missed", "At risk", "Blocked", "Need benefits"];
+  const head = [plan.firstColumn ?? "Pillar", "Projects", "Qualifying", "In progress", "Released", "Missed", "At risk", "Blocked", "Need benefits"];
   const tone = (n: number, fill: string) => (n > 0 ? fill : undefined);
   const body = (r: SummaryRow, bold = false): Cell[] => [
     textCell(r.label, b, { bold: true }),

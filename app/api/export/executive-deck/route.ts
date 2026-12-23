@@ -122,11 +122,17 @@ export const POST = withAuth(async (request: Request) => {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { today, entries, noPillarCount } = await loadExecutiveData(
+  const { today, entries, noPillarCount, leverByUseCase } = await loadExecutiveData(
     session,
     products,
   );
-  const plan = buildDeckPlan({ entries, today, noPillarCount, options });
+  const plan = buildDeckPlan({
+    entries,
+    today,
+    noPillarCount,
+    leverByUseCase,
+    options,
+  });
 
   const settings = await SettingsRepository.get();
   const branding = await loadTemplateBranding(settings.branding);

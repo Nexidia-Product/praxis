@@ -25,6 +25,8 @@ export interface ExecutiveData {
   entries: ReleaseProjectEntry[];
   /** Innovation projects with no pillar yet (not shown, but counted). */
   noPillarCount: number;
+  /** Use case name -> lever, for the roll-up by lever. */
+  leverByUseCase: Record<string, string | null>;
 }
 
 /**
@@ -65,5 +67,8 @@ export async function loadExecutiveData(
     today,
     entries,
     noPillarCount: countNoPillar(visible.filter((p) => p.status !== "Canceled")),
+    leverByUseCase: Object.fromEntries(
+      useCases.map((u) => [u.name, u.lever ?? null]),
+    ),
   };
 }
